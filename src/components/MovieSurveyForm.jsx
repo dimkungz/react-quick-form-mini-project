@@ -26,6 +26,8 @@ function validate(form) {
 
   if (!form.email.trim()) {
     errors.email = 'โปรดใส่อีเมลของคุณ'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    errors.email = 'รูปแบบอีเมลไม่ถูกต้อง'
   }
 
   if (!form.movie) {
