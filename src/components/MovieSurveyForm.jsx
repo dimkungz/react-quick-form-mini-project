@@ -3,6 +3,7 @@ import CommentsField from './CommentsField'
 import FormActions from './FormActions'
 import FormInput from './FormInput'
 import MovieRadioGroup from './MovieRadioGroup'
+import SurveySuccess from './SurveySuccess'
 
 const initialForm = {
   name: '',
@@ -40,6 +41,7 @@ function validate(form) {
 export default function MovieSurveyForm() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState(initialErrors)
+  const [submittedData, setSubmittedData] = useState(null)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -52,6 +54,12 @@ export default function MovieSurveyForm() {
     setErrors(initialErrors)
   }
 
+  const handleNewSurvey = () => {
+    setForm(initialForm)
+    setErrors(initialErrors)
+    setSubmittedData(null)
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
     const validationErrors = validate(form)
@@ -61,7 +69,11 @@ export default function MovieSurveyForm() {
       return
     }
 
-    console.log('Survey submitted:', form)
+    setSubmittedData(form)
+  }
+
+  if (submittedData) {
+    return <SurveySuccess data={submittedData} onNewSurvey={handleNewSurvey} />
   }
 
   return (
